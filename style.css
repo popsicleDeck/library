@@ -1,0 +1,19 @@
+html {
+  height: 100%;
+}
+body {
+  height: 100%;
+}
+.display {
+  width: 50vw;
+  display: flex;
+  gap: 20px;
+  margin: auto;
+}
+.card {
+  width: 100px;
+  height: 150px;
+  background-color: pink;
+  border-radius: 12px;
+  text-align: center;
+}
