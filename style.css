@@ -17,3 +17,9 @@ body {
   border-radius: 12px;
   text-align: center;
 }
+dialog:open {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 50vh;
+}

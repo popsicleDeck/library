@@ -7,6 +7,30 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <button command="show-modal" commandfor="form">Add book</button>
+    <dialog id="form">
+      <label>
+        Title:
+        <input type="text" />
+      </label>
+      <label>
+        Author:
+        <input type="text" />
+      </label>
+      <label
+        >Read?
+        <label>
+          Yes
+          <input type="radio" />
+        </label>
+
+        <label>
+          No
+          <input type="radio" />
+        </label>
+      </label>
+      <button command="close" commandfor="form">Close</button>
+    </dialog>
     <div class="display"></div>
   </body>
   <script src="script.js"></script>
