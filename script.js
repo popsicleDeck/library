@@ -22,8 +22,16 @@ function createCard(b) {
   card.classList.add("card");
   card.appendChild(title);
   card.appendChild(author);
+  let remove = document.createElement("button");
+  remove.textContent = "Remove";
+  remove.classList.add("remove");
+  // card.setAttribute("data-index-number", b.id);
+  card.appendChild(remove);
 
   container.appendChild(card);
+  remove.addEventListener("click", function () {
+    card.remove();
+  });
 }
 function displayBooks() {
   for (const b of lib) {
@@ -40,7 +48,6 @@ submit.addEventListener("click", function () {
   let titleV = document.querySelector("#title").value;
   let readV = document.querySelector('input[name="radiobtn"]:checked').value;
 
-  console.log(authorV);
   addBookToLib(titleV, authorV, readV);
   createCard(lib[lib.length - 1]);
 });
