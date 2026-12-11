@@ -1,4 +1,5 @@
 let container = document.querySelector(".display");
+let submit = document.querySelector("button[type='submit']");
 let lib = [];
 function Book(title, author, read) {
   this.title = title;
@@ -10,25 +11,37 @@ function Book(title, author, read) {
 function addBookToLib(title, author, read) {
   lib.push(new Book(title, author, read));
 }
+function createCard(b) {
+  let title = document.createElement("p");
+  let author = document.createElement("p");
+  let card = document.createElement("div");
+  title.classList.add("title");
+  title.textContent = b.title;
+  author.classList.add("author");
+  author.textContent = b.author;
+  card.classList.add("card");
+  card.appendChild(title);
+  card.appendChild(author);
 
+  container.appendChild(card);
+}
 function displayBooks() {
   for (const b of lib) {
-    let title = document.createElement("p");
-    let author = document.createElement("p");
-    let card = document.createElement("div");
-    title.classList.add("title");
-    title.textContent = b.title;
-    author.classList.add("author");
-    author.textContent = b.author;
-    card.classList.add("card");
-    card.appendChild(title);
-    card.appendChild(author);
-
-    container.appendChild(card);
+    createCard(b);
   }
 }
-
 addBookToLib("Lolita", "pedo", "not read");
 addBookToLib("Test", "test", "read");
+
 displayBooks();
+
+submit.addEventListener("click", function () {
+  let authorV = document.querySelector("#author").value;
+  let titleV = document.querySelector("#title").value;
+  let readV = document.querySelector('input[name="radiobtn"]:checked').value;
+
+  console.log(authorV);
+  addBookToLib(titleV, authorV, readV);
+  createCard(lib[lib.length - 1]);
+});
 console.log(lib);

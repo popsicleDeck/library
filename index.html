@@ -11,27 +11,31 @@
     <dialog id="form">
       <label>
         Title:
-        <input type="text" />
+        <input type="text" id="title" />
       </label>
       <label>
         Author:
-        <input type="text" />
+        <input type="text" id="author" />
       </label>
       <label
         >Read?
         <label>
           Yes
-          <input type="radio" />
+          <input id="read" type="radio" name="radiobtn" value="read" />
         </label>
 
         <label>
           No
-          <input type="radio" />
+          <input id="unread" type="radio" name="radiobtn" value="unread" />
         </label>
       </label>
+      <button id="submit" type="submit" command="close" commandfor="form">
+        Submit
+      </button>
       <button command="close" commandfor="form">Close</button>
     </dialog>
     <div class="display"></div>
   </body>
+
   <script src="script.js"></script>
 </html>
