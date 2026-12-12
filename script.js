@@ -27,6 +27,16 @@ function createCard(b) {
   remove.classList.add("remove");
   // card.setAttribute("data-index-number", b.id);
   card.appendChild(remove);
+  let readbtn = document.createElement("button");
+  readbtn.textContent = b.read;
+  readbtn.addEventListener("click", function () {
+    if (this.textContent == "read") {
+      this.textContent = "not read";
+    } else {
+      this.textContent = "read";
+    }
+  });
+  card.appendChild(readbtn);
 
   container.appendChild(card);
   remove.addEventListener("click", function () {
